@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* Custom Styles */
+
+html {
+    direction: rtl;
+}
+
+body {
+    font-family: Vazirmatn, sans-serif;
+}

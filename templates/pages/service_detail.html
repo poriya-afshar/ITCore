@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+
+
+{% block title %}
+
+{{ service.title }}
+
+{% endblock %}
+
+
+
+{% block content %}
+
+
+
+<section class="pt-36 pb-20">
+
+
+<div class="max-w-5xl mx-auto px-6">
+
+
+{% if service.image %}
+
+<img 
+src="{{ service.image.url }}"
+class="rounded-3xl w-full h-96 object-cover mb-10"
+>
+
+{% endif %}
+
+
+
+<h1 class="text-5xl font-black text-gray-900">
+
+{{ service.title }}
+
+</h1>
+
+
+
+<p class="mt-8 text-lg leading-10 text-gray-600">
+
+{{ service.description }}
+
+</p>
+
+
+
+<div class="mt-10">
+
+
+<a href="#"
+class="bg-blue-600 text-white px-8 py-4 rounded-xl">
+
+درخواست مشاوره
+
+</a>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+{% endblock %}

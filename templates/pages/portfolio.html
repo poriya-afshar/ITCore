@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    نمونه کارها
+{% endblock %}
+
+{% block content %}
+
+    <section class="pt-36 pb-20 bg-gray-50">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="text-center mb-14">
+
+                <h1 class="text-4xl font-black">
+                    نمونه کارهای ما
+                </h1>
+
+                <p class="mt-4 text-gray-600">
+                    برخی از پروژه‌های انجام شده
+                </p>
+
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                {% for item in portfolios %}
+
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition">
+
+                        <img
+
+                                src="{{ item.image.url }}"
+
+                                class="w-full h-56 object-cover"
+                        >
+
+                        <div class="p-6">
+
+
+<span class="text-sm text-blue-600">
+{{ item.category }}
+</span>
+
+                            <h2 class="text-xl font-bold mt-3">
+                                {{ item.title }}
+                            </h2>
+
+                            <p class="text-gray-600 mt-3">
+                                {{ item.short_description }}
+                            </p>
+
+                            <a href="{% url 'portfolio_detail' item.slug %}"
+                               class="inline-block mt-5 text-blue-600">
+
+                                مشاهده پروژه
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>
+                        هنوز نمونه کاری ثبت نشده است.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+{% endblock %}

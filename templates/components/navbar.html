@@ -1,12 +1,50 @@
-<nav>
-    <h2>My Company</h2>
+<header class="fixed top-0 right-0 left-0 z-50 bg-white/80 backdrop-blur border-b">
 
-    <ul>
-        <li><a href="/">خانه</a></li>
-        <li><a href="#">خدمات</a></li>
-        <li><a href="#">نمونه کارها</a></li>
-        <li><a href="#">وبلاگ</a></li>
-        <li><a href="#">درباره ما</a></li>
-        <li><a href="#">تماس با ما</a></li>
-    </ul>
-</nav>
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+        <!-- Logo -->
+        <a href="/" class="text-2xl font-bold text-blue-600">
+            MySite
+        </a>
+
+
+        <!-- Menu -->
+        <nav class="hidden md:flex items-center gap-8 text-gray-700">
+
+            <a href="/"
+               class="hover:text-blue-600 transition">
+                خانه
+            </a>
+
+            <a href="{% url 'services' %}"
+               class="hover:text-blue-600 transition">
+                خدمات
+            </a>
+
+            <a href="{% url 'portfolio' %}"
+               class="hover:text-blue-600 transition">
+                نمونه کارها
+            </a>
+
+            <a href="#"
+               class="hover:text-blue-600 transition">
+                وبلاگ
+            </a>
+
+            <a href="#"
+               class="hover:text-blue-600 transition">
+                تماس با ما
+            </a>
+
+        </nav>
+
+
+        <!-- CTA -->
+        <a href="#"
+           class="hidden md:block bg-blue-600 text-white px-5 py-2 rounded-xl hover:bg-blue-700 transition">
+            درخواست مشاوره
+        </a>
+
+    </div>
+
+</header>

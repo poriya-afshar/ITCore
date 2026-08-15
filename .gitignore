@@ -1,3 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+
+# SQLite DB
+db.sqlite3
+
+# Django
+media/
+staticfiles/
+
+# VS Code
+.vscode/
+
+# Byte-compiled / optimized / DLL files
+*.so
+
+# Coverage
+.coverage
+htmlcov/
+
+# Logs
+*.log
 .venv/
 __pycache__/
 *.pyc

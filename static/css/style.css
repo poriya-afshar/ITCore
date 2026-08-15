@@ -1479,6 +1479,33 @@ select:focus {
   background: #1d4ed8;
 }
 
+/* Assistant floating button on the left */
+.assistant-button {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 9999px;
+  background: #f3f4f6; /* light gray */
+  color: #111827;
+  font-size: 1.1rem;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgb(17 24 39 / 0.08);
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.assistant-button:hover {
+  background: #e5e7eb;
+  transform: translateY(-3px);
+}
+
 .hover\:-translate-y-1:hover {
   --tw-translate-y: -0.25rem;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));

@@ -47,8 +47,6 @@
 
 <a href="#top" class="back-to-top" aria-label="بازگشت به بالای صفحه" title="بازگشت به بالا">↑</a>
 
-<!-- Floating assistant button (left side) -->
-<a href="{% url 'assistant' %}" class="assistant-button" aria-label="دستیار سایت" title="دستیار سایت">🤖</a>
 
 <script>
     const backToTop = document.querySelector('.back-to-top');
@@ -57,15 +55,7 @@
     }, { passive: true });
 </script>
 
-<script>
-    // Show assistant button on all pages; hide only when near top if desired.
-    // Keep it visible by default. If you want it to appear only after scroll,
-    // uncomment the code below.
-    // const assistant = document.querySelector('.assistant-button');
-    // window.addEventListener('scroll', () => {
-    //     assistant.classList.toggle('is-visible', window.scrollY > 200);
-    // }, { passive: true });
-</script>
+
 
 {% block extra_js %}{% endblock %}
 

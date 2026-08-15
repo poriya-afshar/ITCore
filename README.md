@@ -1,61 +1,43 @@
-پروژه Django شخصی — تنظیم و اجرا
+Project — Quick Start
 
-این مخزن یک وب‌سایت Django دارد با اپلیکیشن‌های `blog`, `contact`, `core`, `portfolio`, `services`.
+This is a Django website containing apps: blog, contact, core, portfolio, and services.
 
-پیش‌نیازها
-- Python 3.11 یا جدیدتر
-- virtualenv (پیشنهادی)
+Requirements
+- Python 3.11+ (recommended)
+- virtualenv (recommended)
 
-راه‌اندازی محلی
-1. ساخت virtualenv و فعال‌سازی (PowerShell):
+Local setup
+1. Create and activate a virtual environment (PowerShell):
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\\.venv\\Scripts\\Activate.ps1
 ```
 
-2. نصب وابستگی‌ها:
+2. Install dependencies:
 
 ```powershell
-.venv\Scripts\python -m pip install -r requirements.txt
+.venv\\Scripts\\python -m pip install -r requirements.txt
 ```
 
-3. مهاجرت دیتابیس و اجرای سرور:
+3. Run migrations and start the development server:
 
 ```powershell
-.venv\Scripts\python manage.py migrate
-.venv\Scripts\python manage.py runserver
+.venv\\Scripts\\python manage.py migrate
+.venv\\Scripts\\python manage.py runserver
 ```
 
-تست‌ها
-برای اجرای تست‌ها:
+Running tests
 
 ```powershell
-.venv\Scripts\python manage.py test --verbosity=2
+.venv\\Scripts\\python manage.py test --verbosity=2
 ```
 
-بارگذاری روی GitHub — مراحل سریع
-1. اگر هنوز مخزن Git محلی ندارید، این دستورها را اجرا کنید:
+Preparing for production
+- Set environment variables on the server: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, and `DJANGO_ALLOWED_HOSTS`.
+- If using Postgres, set: `DJANGO_DB=postgres`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`.
+- Collect static files before serving:
 
-```bash
-git init
-git add .
-git commit -m "Initial commit"
+```powershell
+.venv\\Scripts\\python manage.py collectstatic --noinput
 ```
-
-2. برای ارسال به یک مخزن جدید در GitHub:
-
-```bash
-git remote add origin https://github.com/<username>/<repo>.git
-git branch -M main
-git push -u origin main
-```
-
-نکات بیشتر
-- فایل `db.sqlite3` نادیده گرفته می‌شود در `.gitignore` به همراه پوشه‌های مجازی و کش‌ها.
-- اگر قصد دارید به صورت امن تنظیمات حساس را نگهداری کنید، از فایل `.env` و روش‌هایی مثل GitHub Secrets برای CI/CD استفاده کنید.
-
-باگ‌ها و تست‌ها
-- من تست‌ها را اجرا کردم؛ همه تست‌های موجود در حال حاضر پاس شدند.
-
-اگر بخواهی، می‌توانم مخزن را برای شما روی GitHub ایجاد کنم و push را انجام دهم (برای این کار نیاز به دسترسی به توکن یا انجام مرحله از سمت شما دارم). 

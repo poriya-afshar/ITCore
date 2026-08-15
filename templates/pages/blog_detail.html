@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load blog_extras %}
+
+{% block title %}{{ post.title }} | وبلاگ{% endblock %}
+{% block meta_description %}{{ post.short_description }}{% endblock %}
+{% block og_title %}{{ post.title }} | وبلاگ{% endblock %}
+{% block og_description %}{{ post.short_description }}{% endblock %}
+
+{% block content %}
+<article class="pt-36 pb-24" itemscope itemtype="https://schema.org/BlogPosting">
+    <div class="max-w-3xl mx-auto px-6">
+        <header>
+            <span class="text-blue-600 font-bold">{{ post.category.title }}</span>
+            <h1 itemprop="headline" class="mt-4 text-4xl font-black text-gray-900 leading-tight">{{ post.title }}</h1>
+            <p class="mt-4 text-gray-500">نوشته <span itemprop="author">{{ post.author }}</span> · <time itemprop="datePublished" datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:"Y/m/d" }}</time></p>
+        </header>
+        {% if post.image %}<img itemprop="image" src="{{ post.image.url }}" alt="{{ post.title }}" class="mt-10 w-full max-h-96 object-cover rounded-2xl">{% endif %}
+        <div itemprop="articleBody" class="article-content mt-10 text-gray-700 leading-9">{{ post.content|sanitize_html }}</div>
+        <nav class="mt-10 rounded-2xl border border-blue-100 bg-blue-50 p-6" aria-label="لینک‌های مرتبط">
+            <h2 class="text-lg font-bold text-gray-900">ادامه مسیر</h2>
+            <div class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-blue-700">
+                <a href="{% url 'services' %}" class="hover:text-blue-900">مشاهده خدمات فناوری</a>
+                <a href="{% url 'portfolio' %}" class="hover:text-blue-900">دیدن نمونه‌کارها</a>
+                <a href="{% url 'contact' %}" class="hover:text-blue-900">درخواست مشاوره</a>
+                <a href="{% url 'about' %}" class="hover:text-blue-900">آشنایی با تیم ما</a>
+            </div>
+        </nav>
+        {% if related_posts %}
+            <section class="mt-16 border-t border-gray-100 pt-10">
+                <h2 class="text-2xl font-black text-gray-900">مقالات مرتبط</h2>
+                <div class="mt-6 grid md:grid-cols-3 gap-5">
+                    {% for related in related_posts %}
+                        <a href="{% url 'blog_detail' related.slug %}" class="rounded-xl border border-gray-100 p-5 hover:border-blue-200 hover:shadow-md transition">
+                            <span class="text-xs text-blue-600">{{ related.created_at|date:"Y/m/d" }}</span>
+                            <h3 class="mt-2 font-bold text-gray-900">{{ related.title }}</h3>
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </div>
+</article>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "{{ post.title|escapejs }}",
+    "description": "{{ post.short_description|escapejs }}",
+    "author": {"@type": "Person", "name": "{{ post.author|escapejs }}"},
+    "datePublished": "{{ post.created_at|date:'c' }}",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "{{ article_url|escapejs }}"}{% if post.image %},
+    "image": "{{ request.scheme }}://{{ request.get_host }}{{ post.image.url|escapejs }}"{% endif %}
+}
+</script>
+{% endblock %}

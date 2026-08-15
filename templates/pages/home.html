@@ -52,7 +52,7 @@
                     <div class="mt-8 flex gap-4">
 
 
-                        <a href="#"
+                        <a href="#contact"
                            class="bg-blue-600 text-white px-7 py-3 rounded-xl
                     hover:bg-blue-700 transition">
 
@@ -61,7 +61,7 @@
                         </a>
 
 
-                        <a href="#"
+                        <a href="#services"
                            class="border border-gray-300 px-7 py-3 rounded-xl
                     hover:bg-gray-100 transition">
 
@@ -76,40 +76,34 @@
                 </div>
 
 
-                <!-- Image / Card -->
-
-
                 <div class="relative">
-
-
-                    <div class="bg-white rounded-3xl shadow-xl p-8">
-
-                        <div class="grid grid-cols-2 gap-5">
-
-
-                            {% for service in services %}
-
-                                <div class="p-6 rounded-2xl bg-blue-50">
-
-                                    <h3 class="font-bold text-xl text-blue-700">
-                                        {{ service.title }}
-                                    </h3>
-
-                                    <p class="mt-2 text-gray-600 text-sm">
-                                        {{ service.description }}
-                                    </p>
-
+                    <div class="overflow-hidden rounded-[2rem] bg-gray-950 p-8 text-white shadow-2xl md:p-10">
+                        <div class="absolute -left-16 -top-16 h-48 w-48 rounded-full bg-blue-500/20 blur-3xl"></div>
+                        <div class="relative">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-6">
+                                <div>
+                                    <p class="text-sm text-cyan-300">نقشه راه همکاری</p>
+                                    <h2 class="mt-2 text-2xl font-black">از مسئله تا راهکار</h2>
                                 </div>
-
-
-                            {% endfor %}
-
-
+                                <span class="rounded-full border border-cyan-300/30 px-3 py-1 text-xs text-cyan-200">ITCore | از ایده تا اجرا</span>
+                            </div>
+                            <div class="mt-8 space-y-6">
+                                <div class="flex gap-4">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-400 font-black text-gray-950">۱</span>
+                                    <div><h3 class="font-bold">شناخت دقیق نیاز</h3><p class="mt-1 text-sm leading-7 text-gray-400">مسئله و هدف کسب‌وکار را قبل از انتخاب فناوری روشن می‌کنیم.</p></div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500 font-black text-white">۲</span>
+                                    <div><h3 class="font-bold">طراحی مسیر فنی</h3><p class="mt-1 text-sm leading-7 text-gray-400">راهکار، زمان‌بندی و خروجی‌های قابل اندازه‌گیری را مشخص می‌کنیم.</p></div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white font-black text-gray-950">۳</span>
+                                    <div><h3 class="font-bold">اجرا و همراهی</h3><p class="mt-1 text-sm leading-7 text-gray-400">راهکار را می‌سازیم، مستند می‌کنیم و برای رشد بعدی آماده نگه می‌داریم.</p></div>
+                                </div>
+                            </div>
+                            <a href="#services" class="mt-9 inline-flex items-center gap-2 text-sm font-bold text-cyan-300 hover:text-white transition">بررسی خدمات تخصصی <span aria-hidden="true">←</span></a>
                         </div>
-
                     </div>
-
-
                 </div>
 
 
@@ -117,6 +111,114 @@
 
         </div>
 
+    </section>
+
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-2xl mb-12">
+                <span class="text-blue-600 font-bold">خدمات ما</span>
+                <h2 class="mt-3 text-3xl md:text-4xl font-black text-gray-900">فناوری را به مزیت رقابتی تبدیل کنید</h2>
+                <p class="mt-4 text-gray-600 leading-8">از ایده اولیه تا نگهداری زیرساخت، یک تیم متخصص کنار کسب‌وکار شماست.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for service in services %}
+                    <a href="{% url 'service_detail' service.slug %}" class="group border border-gray-100 rounded-2xl p-7 bg-gray-50 hover:bg-blue-600 hover:shadow-xl transition duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl font-black group-hover:bg-white/20 group-hover:text-white">{{ forloop.counter|stringformat:"02d" }}</div>
+                        <h3 class="mt-6 text-xl font-bold text-gray-900 group-hover:text-white">{{ service.title }}</h3>
+                        <p class="mt-3 text-gray-600 leading-7 group-hover:text-blue-50">{{ service.short_description }}</p>
+                        <span class="inline-block mt-5 text-blue-700 font-bold group-hover:text-white">مشاهده جزئیات ←</span>
+                    </a>
+                {% empty %}
+                    <p class="text-gray-600">خدمات به‌زودی در این بخش قرار می‌گیرند.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gray-950 text-white">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-14 items-center">
+            <div>
+                <span class="text-cyan-300 font-bold">چرا ITCore | از ایده تا اجرا؟</span>
+                <h2 class="mt-4 text-3xl md:text-4xl font-black leading-tight">راهکارهایی که برای رشد واقعی ساخته می‌شوند</h2>
+                <p class="mt-5 text-gray-300 leading-8">ما فقط پروژه تحویل نمی‌دهیم؛ مسئله کسب‌وکار را می‌فهمیم، مسیر فنی را شفاف می‌کنیم و همراه شما می‌مانیم.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+                <div class="border border-white/10 rounded-2xl p-6 bg-white/5"><strong class="text-3xl text-cyan-300">01</strong><h3 class="mt-4 font-bold text-lg">شفافیت در اجرا</h3><p class="mt-2 text-gray-400 leading-7">زمان‌بندی و خروجی هر مرحله روشن است.</p></div>
+                <div class="border border-white/10 rounded-2xl p-6 bg-white/5"><strong class="text-3xl text-cyan-300">02</strong><h3 class="mt-4 font-bold text-lg">فناوری قابل اتکا</h3><p class="mt-2 text-gray-400 leading-7">راهکارهایی امن، مقیاس‌پذیر و قابل نگهداری.</p></div>
+                <div class="border border-white/10 rounded-2xl p-6 bg-white/5"><strong class="text-3xl text-cyan-300">03</strong><h3 class="mt-4 font-bold text-lg">پشتیبانی انسانی</h3><p class="mt-2 text-gray-400 leading-7">بعد از تحویل هم پاسخ‌گو و در دسترس هستیم.</p></div>
+                <div class="border border-white/10 rounded-2xl p-6 bg-white/5"><strong class="text-3xl text-cyan-300">04</strong><h3 class="mt-4 font-bold text-lg">نگاه بلندمدت</h3><p class="mt-2 text-gray-400 leading-7">هر تصمیم امروز، برای رشد فردای شماست.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+                <div><span class="text-blue-600 font-bold">نمونه‌کارها</span><h2 class="mt-3 text-3xl font-black text-gray-900">بخشی از مسیرهایی که ساخته‌ایم</h2></div>
+                <a href="{% url 'portfolio' %}" class="text-blue-700 font-bold">همه نمونه‌کارها ←</a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                {% for portfolio in portfolios %}
+                    <a href="{% url 'portfolio_detail' portfolio.slug %}" class="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl transition">
+                        {% if portfolio.image %}<img src="{{ portfolio.image.url }}" alt="{{ portfolio.title }}" class="w-full h-52 object-cover group-hover:scale-105 transition duration-500">{% else %}<div class="w-full h-52 bg-blue-100"></div>{% endif %}
+                        <div class="p-6"><span class="text-sm text-blue-600">{{ portfolio.category }}</span><h3 class="mt-2 text-xl font-bold text-gray-900">{{ portfolio.title }}</h3><p class="mt-2 text-gray-600 leading-7">{{ portfolio.short_description }}</p></div>
+                    </a>
+                {% empty %}
+                    <p class="text-gray-600">نمونه‌کارها به‌زودی اضافه می‌شوند.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-12">
+                <div class="max-w-2xl"><span class="text-blue-600 font-bold">تجربه همکاری</span><h2 class="mt-3 text-3xl md:text-4xl font-black text-gray-900">اعتماد، از نتیجه ساخته می‌شود</h2><p class="mt-4 leading-8 text-gray-600">چند روایت کوتاه از تیم‌هایی که برای ساختن مسیر فناوری‌شان کنارشان بوده‌ایم.</p></div>
+                <div class="flex flex-wrap gap-4 shrink-0">
+                    <a href="{% url 'testimonial_create' %}" class="font-bold text-blue-700">ثبت نظر شما ←</a>
+                    <a href="{% url 'contact' %}" class="font-bold text-gray-600">شروع گفت‌وگو ←</a>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for testimonial in testimonials %}
+                    <blockquote class="relative overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 p-7 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+                        <span class="absolute left-6 top-2 text-7xl font-black leading-none text-blue-100" aria-hidden="true">“</span>
+                        <div class="relative"><div class="flex items-center gap-1 text-amber-500" aria-label="امتیاز پنج از پنج"><span aria-hidden="true">★★★★★</span></div><p class="mt-5 text-gray-700 leading-8">«{{ testimonial.quote }}»</p><footer class="mt-7 border-t border-gray-200 pt-5"><strong class="text-gray-900">{{ testimonial.name }}</strong>{% if testimonial.role %}<span class="block mt-1 text-sm text-gray-500">{{ testimonial.role }}</span>{% endif %}</footer></div>
+                    </blockquote>
+                {% empty %}
+                    <div class="rounded-2xl border border-dashed border-gray-300 p-8 text-gray-600 md:col-span-3">نظرات مشتریان پس از ثبت و تأیید، در این بخش نمایش داده می‌شوند.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-end justify-between gap-4 mb-10">
+                <div><span class="text-blue-600 font-bold">وبلاگ</span><h2 class="mt-3 text-3xl font-black text-gray-900">دانش کاربردی برای تصمیم‌های بهتر</h2></div>
+                <a href="{% url 'blog' %}" class="text-blue-700 font-bold">همه مقالات ←</a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                {% for post in posts %}
+                    <article class="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition">
+                        <span class="text-xs text-blue-600">{{ post.category.title }} · {{ post.created_at|date:"Y/m/d" }}</span>
+                        <h3 class="mt-3 text-xl font-bold text-gray-900">{{ post.title }}</h3>
+                        <p class="mt-3 text-gray-600 leading-7">{{ post.short_description }}</p>
+                        <a href="{% url 'blog_detail' post.slug %}" class="inline-block mt-5 text-blue-700 font-bold">ادامه مطلب ←</a>
+                    </article>
+                {% empty %}
+                    <p class="text-gray-600">مقالات به‌زودی منتشر می‌شوند.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-blue-600 text-white">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-black">برای شروع یک گفت‌وگوی فنی آماده‌اید؟</h2>
+            <p class="mt-4 text-blue-100 leading-8">چالش خود را با ما در میان بگذارید تا بهترین مسیر را با هم پیدا کنیم.</p>
+            <a href="mailto:hello@itcore.ir" class="inline-block mt-8 bg-white text-blue-700 px-8 py-3 rounded-xl font-bold hover:bg-blue-50 transition">تماس برای مشاوره</a>
+        </div>
     </section>
 
 

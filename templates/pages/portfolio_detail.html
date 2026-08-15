@@ -2,11 +2,10 @@
 
 
 
-{% block title %}
-
-{{ portfolio.title }}
-
-{% endblock %}
+{% block title %}{{ portfolio.title }} | نمونه‌کارها{% endblock %}
+{% block meta_description %}{{ portfolio.short_description }}{% endblock %}
+{% block og_title %}{{ portfolio.title }} | نمونه‌کارها{% endblock %}
+{% block og_description %}{{ portfolio.short_description }}{% endblock %}
 
 
 
@@ -14,14 +13,15 @@
 
 
 
-<section class="pt-36 pb-20">
+<article class="pt-36 pb-20" itemscope itemtype="https://schema.org/CreativeWork">
 
 
 <div class="max-w-5xl mx-auto px-6">
 
 
-<img 
+<img itemprop="image"
 src="{{ portfolio.image.url }}"
+alt="{{ portfolio.title }}"
 class="w-full h-[450px] object-cover rounded-3xl mb-10"
 >
 
@@ -42,7 +42,8 @@ class="w-full h-[450px] object-cover rounded-3xl mb-10"
 
 
 
-<h1 class="text-5xl font-black">
+<p class="text-sm text-gray-500">نمونه‌کار تخصصی در حوزه {{ portfolio.category }}</p>
+<h1 itemprop="name" class="mt-3 text-4xl md:text-5xl font-black">
 
 {{ portfolio.title }}
 
@@ -51,7 +52,7 @@ class="w-full h-[450px] object-cover rounded-3xl mb-10"
 
 
 
-<p class="mt-8 text-gray-600 leading-10 text-lg">
+<p itemprop="description" class="mt-8 text-gray-600 leading-10 text-lg">
 
 {{ portfolio.description }}
 
@@ -60,14 +61,19 @@ class="w-full h-[450px] object-cover rounded-3xl mb-10"
 
 
 
-<div class="mt-10">
+<div class="mt-10 grid md:grid-cols-2 gap-5">
+<div class="rounded-2xl border border-gray-100 bg-gray-50 p-6">
+<h2 class="text-xl font-bold">خلاصه پروژه</h2>
+<p class="mt-3 text-gray-600 leading-8">{{ portfolio.short_description }}</p>
+</div>
+<div class="rounded-2xl border border-gray-100 bg-gray-50 p-6">
 
 
-<h3 class="text-2xl font-bold">
+<h2 class="text-xl font-bold">
 
 تکنولوژی‌های استفاده شده
 
-</h3>
+</h2>
 
 
 <p class="mt-3 text-gray-600">
@@ -77,6 +83,16 @@ class="w-full h-[450px] object-cover rounded-3xl mb-10"
 </p>
 
 
+</div>
+</div>
+
+<div class="mt-12 rounded-2xl bg-gray-950 p-7 text-white">
+<h2 class="text-2xl font-black">روند اجرای پروژه</h2>
+<div class="mt-6 grid md:grid-cols-3 gap-5 text-sm text-gray-300">
+<p><strong class="block text-cyan-300">۰۱ · تحلیل</strong><span class="mt-2 block leading-7">نیازها، کاربران و محدودیت‌های فنی بررسی شدند.</span></p>
+<p><strong class="block text-cyan-300">۰۲ · اجرا</strong><span class="mt-2 block leading-7">راهکار با تمرکز بر امنیت، سرعت و قابلیت توسعه پیاده‌سازی شد.</span></p>
+<p><strong class="block text-cyan-300">۰۳ · تحویل</strong><span class="mt-2 block leading-7">مستندات، آموزش و پشتیبانی پس از تحویل ارائه شد.</span></p>
+</div>
 </div>
 
 
@@ -98,12 +114,32 @@ class="inline-block mt-10 bg-blue-600 text-white px-8 py-4 rounded-xl">
 
 {% endif %}
 
+<div class="mt-12 flex flex-wrap gap-4">
+<a href="{% url 'portfolio' %}" class="rounded-xl border border-gray-200 px-6 py-3 font-bold text-gray-700 hover:bg-gray-50 transition">بازگشت به نمونه‌کارها</a>
+<a href="{% url 'contact' %}" class="rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-700 transition">درخواست پروژه مشابه</a>
+</div>
+
+{% if related_portfolios %}
+<section class="mt-16 border-t border-gray-100 pt-10">
+<h2 class="text-2xl font-black">نمونه‌کارهای مرتبط</h2>
+<div class="mt-6 grid md:grid-cols-3 gap-5">
+{% for related in related_portfolios %}
+<a href="{% url 'portfolio_detail' related.slug %}" class="rounded-xl border border-gray-100 p-5 hover:border-blue-200 hover:shadow-md transition">
+<span class="text-xs text-blue-600">{{ related.category }}</span>
+<h3 class="mt-2 font-bold text-gray-900">{{ related.title }}</h3>
+<p class="mt-2 text-sm leading-7 text-gray-600">{{ related.short_description }}</p>
+</a>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
 
 
 </div>
 
 
-</section>
+</article>
 
 
 

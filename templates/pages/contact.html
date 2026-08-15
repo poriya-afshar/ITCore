@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}تماس با ما{% endblock %}
+
+{% block content %}
+<section class="pt-36 pb-24 bg-gray-50">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="max-w-2xl mb-12">
+            <span class="text-blue-600 font-bold">در ارتباط باشیم</span>
+            <h1 class="mt-3 text-4xl font-black text-gray-900">پروژه شما از یک گفت‌وگو شروع می‌شود</h1>
+            <p class="mt-4 text-gray-600 leading-8">فرم زیر را تکمیل کنید تا برای بررسی نیازها و ارائه پیشنهاد با شما تماس بگیریم.</p>
+        </div>
+        <form method="post" class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-gray-100">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="mb-5 text-red-600">{{ form.non_field_errors }}</div>{% endif %}
+            <div class="grid md:grid-cols-2 gap-5">
+                {% for field in form %}
+                    <div class="{% if field.name == 'message' %}md:col-span-2{% endif %}">
+                        <label for="{{ field.id_for_label }}" class="block mb-2 font-bold text-gray-700">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}<p class="mt-1 text-sm text-red-600">{{ error }}</p>{% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="mt-7 bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition">ارسال درخواست</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

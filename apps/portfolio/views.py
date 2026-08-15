@@ -26,8 +26,14 @@ def portfolio_detail(request, slug):
         is_active=True
     )
 
+    related_portfolios = Portfolio.objects.filter(
+        is_active=True,
+        category=portfolio.category,
+    ).exclude(pk=portfolio.pk)[:3]
+
     context = {
-        "portfolio": portfolio
+        "portfolio": portfolio,
+        "related_portfolios": related_portfolios,
     }
 
     return render(

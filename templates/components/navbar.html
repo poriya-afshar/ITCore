@@ -4,9 +4,22 @@
 
         <!-- Logo -->
         <a href="/" class="text-2xl font-bold text-blue-600">
-            MySite
+            ITCore | از ایده تا اجرا
         </a>
 
+
+        <details class="md:hidden relative">
+            <summary class="list-none cursor-pointer rounded-lg border border-gray-200 px-3 py-2 text-gray-700">منو</summary>
+            <nav class="absolute left-0 top-12 w-48 rounded-xl border border-gray-100 bg-white p-3 shadow-xl">
+                <a href="{% url 'home' %}" class="block rounded-lg px-3 py-2 hover:bg-gray-50">خانه</a>
+                <a href="{% url 'services' %}" class="block rounded-lg px-3 py-2 hover:bg-gray-50">خدمات</a>
+                <a href="{% url 'portfolio' %}" class="block rounded-lg px-3 py-2 hover:bg-gray-50">نمونه کارها</a>
+                <a href="{% url 'about' %}" class="block rounded-lg px-3 py-2 hover:bg-gray-50">درباره ما</a>
+                <a href="{% url 'blog' %}" class="block rounded-lg px-3 py-2 hover:bg-gray-50">وبلاگ</a>
+                <a href="{% url 'testimonial_create' %}" class="block rounded-lg px-3 py-2 hover:bg-gray-50">نظردهی مشتریان</a>
+                <a href="{% url 'contact' %}" class="block rounded-lg px-3 py-2 hover:bg-gray-50">تماس با ما</a>
+            </nav>
+        </details>
 
         <!-- Menu -->
         <nav class="hidden md:flex items-center gap-8 text-gray-700">
@@ -26,12 +39,22 @@
                 نمونه کارها
             </a>
 
-            <a href="#"
+            <a href="{% url 'about' %}"
+               class="hover:text-blue-600 transition">
+                درباره ما
+            </a>
+
+            <a href="{% url 'testimonial_create' %}"
+               class="hover:text-blue-600 transition">
+                نظردهی مشتریان
+            </a>
+
+            <a href="{% url 'blog' %}"
                class="hover:text-blue-600 transition">
                 وبلاگ
             </a>
 
-            <a href="#"
+            <a href="{% url 'contact' %}"
                class="hover:text-blue-600 transition">
                 تماس با ما
             </a>
@@ -40,7 +63,7 @@
 
 
         <!-- CTA -->
-        <a href="#"
+        <a href="{% url 'contact' %}"
            class="hidden md:block bg-blue-600 text-white px-5 py-2 rounded-xl hover:bg-blue-700 transition">
             درخواست مشاوره
         </a>

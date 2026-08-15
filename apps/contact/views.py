@@ -1,12 +1,19 @@
 from django.contrib import messages
 from django.conf import settings
 from django.core.mail import send_mail
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect, render, get_object_or_404
 from .forms import ContactMessageForm
 
 
 def contact(request):
-	form = ContactMessageForm(request.POST or None)
+	# If the user clicked "request consultation" from a service page,
+	# the service id is passed as a GET parameter and we'll prefill the form.
+	initial = {}
+	service_id = request.GET.get("service")
+	if service_id:
+		initial["service"] = service_id
+
+	form = ContactMessageForm(request.POST or None, initial=initial)
 	if request.method == "POST" and form.is_valid():
 		contact_message = form.save()
 		notification_email = getattr(settings, "CONTACT_NOTIFICATION_EMAIL", "")

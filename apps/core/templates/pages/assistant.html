@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Assistant{% endblock %}
+
+{% block content %}
+<section class="pt-36 pb-24 bg-gray-50">
+  <div class="max-w-3xl mx-auto px-6">
+    <h1 class="text-3xl font-bold mb-4">Site Assistant</h1>
+    <p class="text-gray-600 mb-6">Ask questions about this website. The assistant only answers using site content.</p>
+
+    <div class="bg-white p-6 rounded-xl shadow-sm">
+      <form id="assistant-form">
+        <label class="block mb-2 font-bold">Your question</label>
+        <input id="question" name="question" class="w-full border rounded p-2 mb-3" />
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Ask</button>
+      </form>
+
+      <div id="answer" class="mt-6 whitespace-pre-wrap text-gray-800"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.getElementById('assistant-form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const q = document.getElementById('question').value.trim();
+  if(!q) return;
+  function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+  }
+  const csrftoken = getCookie('csrftoken');
+  const res = await fetch('{% url "assistant_answer" %}', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRFToken': csrftoken || ''
+    },
+    body: JSON.stringify({question: q})
+  });
+  const data = await res.json();
+  document.getElementById('answer').textContent = data.answer || 'No answer.';
+});
+</script>
+
+{% endblock %}
